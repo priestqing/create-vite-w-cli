@@ -126,55 +126,13 @@ const _usePlugins = (answers: answersType) => {
         configStr += `
         tailwindcss(),`
     }
-    return configStr
-}
-
-
-const _configPlugins = (answers: answersType) => {
-    let configStr = ''
     if (answers['w-template'] == 'vite-all-mock') {
-        configStr += `viteMockServe({
-			mockPath: './src/mock/',
-			logger: false,
-			supportTs: false,
-		}),`
-    }
-
-    if (answers['w-ui'] == 'element-plus') {
         configStr += `
-        AutoImport({
-			resolvers: [ElementPlusResolver()],
-		}),
-		Components({
-			resolvers: [
-				ElementPlusResolver({
-					importStyle: 'sass',
-				}),
-			],
-		}),`
+        viteMockServe({
+            mockPath: 'src/mock',
+        }),`
     }
-
-
     return configStr
 }
-
-const _configOther = (answers: answersType) => {
-    let configStr = ''
-
-    if (answers['w-ui'] == 'element-plus') {
-        configStr += `css: {
-        preprocessorOptions: {
-            scss: {
-                additionalData: \`@use "@/style.scss" as *;\`,
-            },
-        },
-    },`
-    }
-
-    return configStr
-}
-
-
-
 
 export default viteStr

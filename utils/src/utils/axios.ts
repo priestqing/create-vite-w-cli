@@ -13,12 +13,14 @@ const service = axios.create({
     timeout: 5000
 })
 
+${_configRequestType(answers)}
+
 ${_configLoaing(answers)}
 
 service.interceptors.request.use((config${answers['is-ts'] ? ': InternalAxiosRequestConfig' : ''}) => {
     // 处理 URL 中的占位符
     const mapList = { ...config.params, ...config.data }
-    const deleteList: string[] = []
+    const deleteList${answers['is-ts'] ? ': string[]' : ''} = []
     for (const i in mapList) {
         if (config.url?.includes(${`\`{\${i}}\``})) {
             config.url = config.url.replace(${`\`{\${i}}\``}, mapList[i].toString())
@@ -47,7 +49,7 @@ service.interceptors.request.use((config${answers['is-ts'] ? ': InternalAxiosReq
 
 // 响应拦截器
 service.interceptors.response.use(
-    (res: AxiosResponse) => {
+    (res${answers['is-ts'] ? ': AxiosResponse' : ''}) => {
         if (res.config.method?.toUpperCase() && ['POST', 'PUT', 'DELETE'].includes(res.config.method?.toUpperCase())) {
             //这里是一个加载请求的遮罩放置的位置 - 关闭
             ${_configLoadingHide(answers)}
@@ -80,9 +82,25 @@ service.interceptors.response.use(
     },
 )
 
-export default service
+export default service${answers['is-ts'] ? ' as IRequestService' : ''}
     
     `)
+}
+
+const _configRequestType = (answers: answersType) => {
+    if (!answers['is-ts']) {
+        return ''
+    }
+
+    return `export interface IApiResponse<TData = unknown> {
+    code: number
+    msg: string
+    data: TData
+}
+
+type IRequestService = typeof service & {
+    <TResponseData = unknown, TRequestData = unknown>(config: AxiosRequestConfig<TRequestData>): Promise<AxiosResponse<IApiResponse<TResponseData>, TRequestData>>
+}`
 }
 
 
@@ -91,7 +109,7 @@ const _configImport = (answers: answersType) => {
     configStr += `import axios from 'axios'`
     if (answers['is-ts']) {
         configStr += `
-import type { AxiosResponse, InternalAxiosRequestConfig } from 'axios'`
+import type { AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios'`
     }
 
     if (answers['w-ui'] == 'element-plus') {

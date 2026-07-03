@@ -8,7 +8,7 @@ import { testApi } from '@/apis/index${answers['is-ts'] ? '' : '.js'}'
 const value = ref('hello')
 
 testApi().then((res) => {
-    value.value = res.data.data
+    value.value = res.data.name
 })
 </script>
 
