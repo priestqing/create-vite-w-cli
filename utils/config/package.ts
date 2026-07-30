@@ -23,8 +23,7 @@ const packageStr = (answers: answersType) => {
         "lodash": "latest",
         "cross-env": "latest",
         "dotenv" : "latest",
-        "vite-svg-loader": "latest",
-        "npm-run-all": "latest"
+        "vite-svg-loader": "latest"
     },
     "devDependencies": {
         "@vitejs/plugin-legacy": "latest",
@@ -66,10 +65,10 @@ const _configScripts = (answers: answersType) => {
 
     if (answers['is-eslint'] && answers['is-ts']) {
         configStr += `
-        "build": "npm run lint && run-p type-check \\"build-only {@}\\" --",`
+        "build": "npm run lint && npm run type-check && npm run build-only",`
     } else if (answers['is-ts']) {
         configStr += `
-        "build": "run-p type-check \\"build-only {@}\\" --",`
+        "build": "npm run type-check && npm run build-only",`
     } else if (answers['is-eslint']) {
         configStr += `
         "build": "npm run lint && npm run build-only",`
