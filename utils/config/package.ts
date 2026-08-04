@@ -157,6 +157,7 @@ const _configDevDependencies = (answers: answersType) => {
         "@typescript-eslint/eslint-plugin": "latest",
         "@typescript-eslint/parser": "latest",
         "eslint": "latest",
+        "eslint-plugin-better-tailwindcss": "latest",
         "eslint-plugin-vue": "latest",
         "vue-eslint-parser": "latest",
         "czg": "latest",

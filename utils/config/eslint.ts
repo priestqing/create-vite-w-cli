@@ -264,6 +264,7 @@ export default check`
  */
 export const eslintConfigStr = () => {
     return `import antfu from '@antfu/eslint-config'
+import betterTailwindcss from 'eslint-plugin-better-tailwindcss'
 
 export default antfu(
     {
@@ -289,16 +290,37 @@ export default antfu(
     {
         // vue
         files: ['**/*.vue'],
+        plugins: {
+            'better-tailwindcss': betterTailwindcss,
+        },
+        settings: {
+            'better-tailwindcss': {
+                entryPoint: 'src/style.css'
+            }
+        },
         rules: {
             'vue/operator-linebreak': ['error', 'after'],
             'vue/block-order': 'off',
             'vue/singleline-html-element-content-newline': 'off',
             'vue/attributes-order': 'off',
             'vue/valid-template-root': 'off',
-             'vue/no-restricted-class': ['error', '/^(?!animate__)(?:.*([^a-z0-9!:\\\\-/[\\\\]%._]|[^a-z0-9\\\\]!-]$)).*$/u'],
             'unicorn/filename-case': ['error', { case: 'pascalCase', checkDirectories: false }],
             'max-lines': ['error', { max: 1500, skipBlankLines: true, skipComments: true }],
-            'style/operator-linebreak': 'off'
+            'style/operator-linebreak': 'off',
+            // 不再用字符黑名单解析 Tailwind
+            'vue/no-restricted-class': 'off',
+            'better-tailwindcss/no-unknown-classes': [
+                'error',
+                {
+                    ignore: [
+                        // Animate.css
+                        '^animate__[A-Za-z0-9_-]+$',
+
+                        // 开发者自定义类：只允许小写字母和中划线
+                        '^[a-z]+(?:-[a-z]+)*$',
+                    ],
+                }
+            ]
         }
     },
     {
