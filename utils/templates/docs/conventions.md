@@ -2,6 +2,8 @@
 
 ## Formatting
 
+- All new, copied, migrated, and generated code must comply with the repository's current ESLint and Stylelint configuration.
+- Existing code from another project must be adapted to this repository's rules before it is accepted.
 - Use 4 spaces for indentation.
 - Use single quotes.
 - Do not use semicolons.

@@ -316,8 +316,8 @@ export default antfu(
                         // Animate.css
                         '^animate__[A-Za-z0-9_-]+$',
 
-                        // 开发者自定义类：只允许小写字母和中划线
-                        '^[a-z]+(?:-[a-z]+)*$',
+                        // 开发者自定义类：只允许小写字母、数字和中划线
+                        '^[a-z0-9]+(?:-[a-z0-9]+)*$',
                     ],
                 }
             ]
@@ -382,7 +382,7 @@ cp.execSync('npx husky install', { stdio: 'inherit' })
 
 const hookDir = path.join('.husky')
 const hookPath = path.join(hookDir, 'pre-commit')
-const content = \`npm run filename-check && npm run type-check && npx lint-staged\`
+const content = \`npm run filename-check && npm run type-check && npx lint-staged --no-stash\`
 
 if (!fs.existsSync(hookDir)) fs.mkdirSync(hookDir, { recursive: true })
 fs.writeFileSync(hookPath, content, { encoding: 'utf8' })
