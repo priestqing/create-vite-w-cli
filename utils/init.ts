@@ -5,6 +5,7 @@ import { answersType } from './interface.js'
 import viteStr from './config/vite.js'
 import styleStr from './src/style.js'
 import gitStr from './config/git.js'
+import lfsStr from './config/lfs.js'
 import indexStr from './src/index.js'
 import svgStr from './src/public/svg.js'
 import appStr from './src/app.js'
@@ -56,12 +57,13 @@ export const __init = (answers: answersType) => {
     fs.writeFileSync(`${projectName}/index.html`, indexStr(answers['is-ts']))
     fs.writeFileSync(`${projectName}/package.json`, packageStr(answers))
     fs.writeFileSync(`${projectName}/.gitignore`, gitStr())
+    fs.writeFileSync(`${projectName}/.gitattributes`, lfsStr(answers))
     fs.writeFileSync(`${projectName}/README.md`, mdStr(answers))
     fs.writeFileSync(`${projectName}/.env`, envStr())
     fs.writeFileSync(`${projectName}/global.d.ts`, dts())
     fs.writeFileSync(`${projectName}/public/config.js`, pubConfig())
     fs.writeFileSync(`${projectName}/vite-plugins/check-filename-plugins.${answers['is-ts'] ? 'ts' : 'js'}`, fileCheckStr())
-    fs.writeFileSync(`${projectName}/vite-plugins/setup-husky.cjs`, huskyConfig())
+    fs.writeFileSync(`${projectName}/vite-plugins/setup-husky.cjs`, huskyConfig(answers))
     if (answers['is-ts']) {
         fs.writeFileSync(`${projectName}/vite.config.ts`, viteStr(answers))
         fs.writeFileSync(`${projectName}/src/main.ts`, mainStr(answers))

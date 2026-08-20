@@ -367,7 +367,24 @@ export default antfu(
 `
 }
 
-export const huskyConfig = () => {
+export const huskyConfig = (answers: answersType) => {
+    const prePushContent = answers['is-lfs']
+        ? `#!/usr/bin/env sh
+
+command -v git-lfs >/dev/null 2>&1 || {
+    echo >&2 "Git LFS is required. Run 'git lfs install' before pushing."
+    exit 2
+}
+
+git lfs pre-push "$@"
+`
+        : `#!/usr/bin/env sh
+
+if command -v git-lfs >/dev/null 2>&1; then
+    git lfs pre-push "$@"
+fi
+`
+
     return `const fs = require('fs')
 const cp = require('child_process')
 const path = require('path')
@@ -383,11 +400,14 @@ cp.execSync('npx husky install', { stdio: 'inherit' })
 const hookDir = path.join('.husky')
 const hookPath = path.join(hookDir, 'pre-commit')
 const content = \`npm run filename-check && npm run type-check && npx lint-staged --no-stash\`
+const prePushPath = path.join(hookDir, 'pre-push')
+const prePushContent = ${JSON.stringify(prePushContent)}
 
 if (!fs.existsSync(hookDir)) fs.mkdirSync(hookDir, { recursive: true })
 fs.writeFileSync(hookPath, content, { encoding: 'utf8' })
+fs.writeFileSync(prePushPath, prePushContent, { encoding: 'utf8' })
 
-console.log('[husky] wrote .husky/pre-commit')`
+console.log('[husky] wrote .husky/pre-commit and .husky/pre-push')`
 }
 
 export const czConfig = () => {

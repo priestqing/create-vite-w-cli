@@ -5,6 +5,7 @@ export interface answersType {
     'is-ts': boolean
     'is-sass': boolean
     'is-eslint': boolean
+    'is-lfs': boolean
     'is-prettier': boolean
     'is-tailwindcss': boolean
     'is-permission': boolean

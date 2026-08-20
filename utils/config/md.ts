@@ -7,10 +7,17 @@ const mdStr = (answers: answersType) => {
 const _config = (answers: answersType) => {
     let configStr = ''
 
+    const installSteps = answers['is-lfs']
+        ? `1. 使用 \`git init\` 初始化 Git 仓库
+2. 使用 \`git lfs install\` 初始化 Git LFS
+3. 使用 \`npm i\` 安装依赖并激活 Husky
+4. 使用 \`npm run dev\` 运行项目`
+        : `1. 使用 \`git init\` 初始化 Git 仓库
+2. 使用 \`npm i\` 安装依赖并激活 Husky
+3. 使用 \`npm run dev\` 运行项目`
+
     configStr += `#### 欢迎使用
-1. 首先使用 \`npm i\` 来安装依赖
-2. 之后就可以 \`npm run dev\` 来运行项目
-3. 如果选用了 \`eslint\`, 在git初始化之后请重新执行\`npm i\`来激活 \`husky\`
+${installSteps}
 
 #### 接口地址说明
 提供了多个方式获取接口地址
@@ -28,6 +35,20 @@ const _config = (answers: answersType) => {
 有部分文件只提供了ts版本, 如果不需要ts 请自己删除
 
 #### 其他说明`
+
+    if (answers['is-lfs']) {
+        configStr += `
+
+#### Git LFS
+本项目已为 \`data/\`、\`src/**/data/\` 和 \`public/data/\` 配置 Git LFS。
+
+请在第一次添加大文件前执行：
+\`\`\`bash
+git lfs install
+\`\`\`
+
+提交前使用 \`git lfs ls-files\` 确认大文件已经进入 LFS。`
+    }
 
     if (answers['w-ui'] == 'tdesign') {
         configStr += `

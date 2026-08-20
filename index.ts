@@ -98,6 +98,12 @@ const question = [
         message: 'Do you want to use eslint? (changelog,commitizen will be installed)',
         default: true,
     },
+    {
+        type: 'confirm',
+        name: 'is-lfs',
+        message: 'Do you want to enable Git LFS for large data files?',
+        default: false,
+    },
     // {
     //     type: 'confirm',
     //     name: 'is-prettier',
@@ -150,12 +156,14 @@ if (process.argv.length == 2) {
         __init(answers)
         spinner.succeed(`done!`)
 
-        console.log(`\n Next step : \n  1. : ${chalk.rgb(0, 150, 136)(`cd ${answers['project-name']}`)}\n  2. : ${chalk.rgb(0, 150, 136)(`npm i`)}`)
-        if (answers['is-eslint']) {
-            console.log(
-                `\n eslint已经启用了, 如果git初始化了, 请重新再执行一遍: \n  1.: ${chalk.rgb(0, 150, 136)(`npm i`)}`
-            )
-        }
+        const nextSteps = [
+            `cd ${answers['project-name']}`,
+            'git init',
+        ]
+        if (answers['is-lfs']) nextSteps.push('git lfs install')
+        nextSteps.push('npm i')
+
+        console.log(`\n Next step :\n${nextSteps.map((step, index) => `  ${index + 1}. : ${chalk.rgb(0, 150, 136)(step)}`).join('\n')}`)
 
         if (answers['is-leaflet']) {
             console.log(`\n The leaflet in @/src/components/Map.vue`)
@@ -175,6 +183,7 @@ else {
         'is-ts': true,
         'is-sass': true,
         'is-eslint': true,
+        'is-lfs': false,
         'is-tailwindcss': true,
         'is-prettier': false,
         'is-permission': false,
@@ -200,6 +209,9 @@ else {
     }
     if (args['is-eslint'] === false) {
         answers['is-eslint'] = false
+    }
+    if (args['is-lfs'] === true) {
+        answers['is-lfs'] = true
     }
     if (args['is-tailwindcss'] === false) {
         answers['is-tailwindcss'] = false
