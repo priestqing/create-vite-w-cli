@@ -26,7 +26,6 @@ import { envStr, dts, pubConfig } from './config/env.js'
 import piniaStr from './src/store/pinia.js';
 import { permissionStr, menuStoreStr } from './src/utils/permission.js'
 import { ideaProjectDefaultXmlStr, ideaStylelintStr, vscodeSettingsStr} from './config/project.js'
-import aseStr from './src/utils/ase.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -103,7 +102,6 @@ export const __init = (answers: answersType) => {
         const fileType = answers['is-ts'] ? 'ts' : 'js'
 
         fs.writeFileSync(`${projectName}/src/router/index.${fileType}`, routerStr(answers))
-        fs.writeFileSync(`${projectName}/src/utils/ase.ts`, aseStr())
         fs.writeFileSync(`${projectName}/src/utils/request.${fileType}`, axiosStr(answers))
         fs.writeFileSync(`${projectName}/src/utils/mitt.${fileType}`, mittStr())
         fs.writeFileSync(`${projectName}/src/store/state.${fileType}`, piniaStr())

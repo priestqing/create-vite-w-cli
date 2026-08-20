@@ -15,10 +15,6 @@ testApi().then((res) => {
 <template>
     <h1>{{ value }}</h1>
 </template>
-
-<style lang="scss" scoped>
-
-</style>
 `)
 }
 

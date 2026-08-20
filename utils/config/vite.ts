@@ -2,22 +2,18 @@ import { answersType } from '../interface.js'
 
 const viteStr = (answers: answersType) => {
     return (
-        `import { defineConfig } from 'vite'
+        `import { defineConfig, loadEnv } from 'vite'
 import { fileURLToPath, URL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import { compression } from 'vite-plugin-compression2'
-import checkFile from './vite-plugins/check-filename-plugins'
-import legacy from '@vitejs/plugin-legacy'
+import checkFile from './vite-plugins/check-filename-plugins.${answers['is-ts'] ? 'ts' : 'js'}'
 import Inspector from 'unplugin-vue-inspector/vite'
 import svgLoader from 'vite-svg-loader'
 ${_configImport(answers)}
-import { config } from 'dotenv'
 
-config()
-
-export default defineConfig({
-    base : process.env.VITE_APP_BASE_URL || '/',
+export default defineConfig(({ mode }) => ({
+    base : loadEnv(mode, process.cwd(), 'VITE_').VITE_APP_BASE_URL || '/',
     //如果走Nginx的网关 就开启server,接口地址不写ip只写接口, 否则就把server删掉
     // server: {
     // \tproxy: {
@@ -49,14 +45,6 @@ export default defineConfig({
             launchEditor : process.env.RUN_MODE // 'code' -> 'vscode'
         }),
         vueJsx(),
-        legacy({
-            targets: ['defaults', 'not IE 11'],
-        //  polyfills: ['es.promise.finally', 'es/map', 'es/set'],
-        //  modernPolyfills: [
-        //      'es.promise.finally'
-        //  ],
-        //  renderLegacyChunks: false,
-        }),
         checkFile(),
         ${_usePlugins(answers)}
         compression({
@@ -92,7 +80,7 @@ export default defineConfig({
         // \t},
         // },
     },
-})
+}))
 
 `
     )

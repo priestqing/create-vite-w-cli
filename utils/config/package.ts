@@ -17,29 +17,28 @@ const packageStr = (answers: answersType) => {
     },
     "dependencies": {
         ${_configDependencies(answers)}
-        "@types/crypto-js": "latest",
-        "crypto-js": "latest",
         "vue": "latest",
         "lodash": "latest",
         "cross-env": "latest",
-        "dotenv" : "latest",
         "vite-svg-loader": "latest"
     },
     "devDependencies": {
-        "@vitejs/plugin-legacy": "latest",
         "@vitejs/plugin-vue": "latest",
         "@vitejs/plugin-vue-jsx": "latest",
         "@vue/tsconfig": "latest",
         "vite-plugin-compression2": "latest",
         "unplugin-vue-inspector": "latest",
-        "terser": "latest",
         ${_configDevDependencies(answers)}
         "vite": "latest"
     },
     ${_configLintStaged(answers)}
     "browserslist": [
         "chrome >= 110"
-    ]
+    ],
+    "allowScripts": {
+        "esbuild": true${answers['is-sass'] ? `,
+        "@parcel/watcher": true` : ''}
+    }
 }`
 }
 
@@ -65,13 +64,13 @@ const _configScripts = (answers: answersType) => {
 
     if (answers['is-eslint'] && answers['is-ts']) {
         configStr += `
-        "build": "npm run lint && npm run type-check && npm run build-only",`
+        "build": "npm run lint && npm run lint:style && npm run type-check && npm run build-only",`
     } else if (answers['is-ts']) {
         configStr += `
         "build": "npm run type-check && npm run build-only",`
     } else if (answers['is-eslint']) {
         configStr += `
-        "build": "npm run lint && npm run build-only",`
+        "build": "npm run lint && npm run lint:style && npm run build-only",`
     } else {
         configStr += `
         "build": "npm run build-only",`
@@ -154,12 +153,8 @@ const _configDevDependencies = (answers: answersType) => {
     if (answers['is-eslint']) {
         configStr += `
         "@antfu/eslint-config": "latest",
-        "@typescript-eslint/eslint-plugin": "latest",
-        "@typescript-eslint/parser": "latest",
         "eslint": "latest",
         "eslint-plugin-better-tailwindcss": "latest",
-        "eslint-plugin-vue": "latest",
-        "vue-eslint-parser": "latest",
         "czg": "latest",
         "cz-git": "latest",
         "conventional-changelog": "latest",
@@ -184,8 +179,7 @@ const _configDevDependencies = (answers: answersType) => {
 
     if (answers['is-sass']) {
         configStr += `
-        "sass": "latest",
-        "less": "latest",`
+        "sass": "latest",`
     }
 
     if (answers['is-prettier']) {
