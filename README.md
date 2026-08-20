@@ -32,3 +32,8 @@ git init
 git lfs install
 npm i
 ```
+## FLS支持:
+- `data/**`
+- `src/**/data/**`
+- `public/data/**`
+- 这些目录会走lfs, 如果不需要lfs,不要开启或者不要把文件放到目标位置
