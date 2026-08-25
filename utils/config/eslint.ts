@@ -301,6 +301,23 @@ export default antfu(
         rules: {
             'vue/operator-linebreak': ['error', 'after'],
             'vue/block-order': 'off',
+            'vue/first-attribute-linebreak': ['error', { singleline: 'beside', multiline: 'below' }],
+            'vue/html-closing-bracket-newline': ['error', {
+                singleline: 'never',
+                multiline: 'always',
+                selfClosingTag: { singleline: 'never', multiline: 'always' }
+            }],
+            'vue/max-attributes-per-line': ['error', {
+                singleline: { max: 8 },
+                multiline: { max: 1 }
+            }],
+            'vue/max-len': ['error', {
+                code: 220,
+                template: 220,
+                comments: 220,
+                tabWidth: 4,
+                ignoreUrls: true
+            }],
             'vue/singleline-html-element-content-newline': 'off',
             'vue/attributes-order': 'off',
             'vue/valid-template-root': 'off',
@@ -326,7 +343,8 @@ export default antfu(
     {
         files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
         rules: {
-            'max-lines': ['error', { max: 1500, skipBlankLines: true, skipComments: true }]
+            'max-lines': ['error', { max: 1500, skipBlankLines: true, skipComments: true }],
+            'style/max-len': ['error', { code: 220, tabWidth: 4, ignoreUrls: true }]
         }
     },
     {
@@ -338,7 +356,7 @@ export default antfu(
             'style/comma-dangle': 'off',
             'style/spaced-comment': 'off',
             'style/no-tabs': 'off',
-            'style/no-multiple-empty-lines': 'off',
+            'style/no-multiple-empty-lines': ['error', { max: 1, maxBOF: 0, maxEOF: 0 }],
             'style/brace-style': 'off',
             'style/quotes': 'warn',
             'style/no-trailing-spaces': 'off',
@@ -351,6 +369,7 @@ export default antfu(
             'jsdoc/check-param-names': 'off',
             'ts/no-use-before-define': 'off',
             'ts/no-explicit-any': 'error',
+            'no-useless-catch': 'error',
             'no-console': 'warn'
         }
     },

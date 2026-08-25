@@ -37,9 +37,20 @@
 ## Error Handling
 
 - Keep common error handling in the request wrapper.
-- Business-specific errors should be handled close to the feature that understands them.
+- Handle business-specific errors close to the feature that can recover, degrade, compensate, or add actionable context.
 - Avoid swallowing errors silently.
+- Do not convert request failures into fake empty data.
+- Do not catch an error only to throw the same error unchanged.
+- Use `finally` for cleanup that must happen on both success and failure.
+- When `request.ts` already intercepts and normalizes a failure and the caller has no feature-specific recovery or conversion to perform, call the request directly without adding `try/catch`.
 - Avoid direct `console.log`; generated projects treat console usage as a warning.
+
+Use `try/catch` only when the catching layer can do at least one of the following:
+
+- Recover through a retry, trusted cache, or valid fallback.
+- Convert a lower-level failure into an error meaningful to the caller.
+- Add actionable context while preserving the original error as the cause.
+- Compensate for a partial operation or clean up resources created only on the failure path.
 
 ## Request Wrapper
 

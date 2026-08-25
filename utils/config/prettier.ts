@@ -9,7 +9,7 @@ export const prettierrcStr = () => {
     "bracketSameLine": false,
     "jsxBracketSameLine": false,
     "jsxSingleQuote": true,
-    "printWidth": 200,
+    "printWidth": 220,
     "proseWrap": "preserve",
     "quoteProps": "as-needed",
     "requirePragma": false,
