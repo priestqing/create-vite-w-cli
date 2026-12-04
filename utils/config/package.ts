@@ -152,9 +152,35 @@ const _configDevDependencies = (answers: answersType) => {
 
     if (answers['is-eslint']) {
         configStr += `
-        "@antfu/eslint-config": "latest",
+        ${answers['is-ts'] ? '' : '"typescript": "latest",'}
+        "@e18e/eslint-plugin": "latest",
+        "@eslint-community/eslint-plugin-eslint-comments": "latest",
+        "eslint-plugin-import-lite": "latest",
+        "eslint-plugin-n": "latest",
+        "eslint-plugin-perfectionist": "latest",
+        "eslint-plugin-unicorn": "latest",
+        "eslint-plugin-unused-imports": "latest",
+        "@typescript-eslint/eslint-plugin": "latest",
+        "@typescript-eslint/parser": "latest",
+        "@stylistic/eslint-plugin": "latest",
+        "eslint-plugin-vue": "latest",
+        "vue-eslint-parser": "latest",
+        "eslint-plugin-regexp": "latest",
+        "@vitest/eslint-plugin": "latest",
+        "eslint-plugin-no-only-tests": "latest",
+        "eslint-plugin-jsdoc": "latest",
+        "eslint-plugin-jsonc": "latest",
+        "eslint-plugin-yml": "latest",
+        "yaml-eslint-parser": "latest",
+        "eslint-plugin-toml": "latest",
+        "toml-eslint-parser": "latest",
+        "@eslint/markdown": "latest",
+        "eslint-plugin-command": "latest",
+        "globals": "latest",
+        "eslint-config-flat-gitignore": "latest",
+        "eslint-merge-processors": "latest",
+        "eslint-processor-vue-blocks": "latest",
         "eslint": "latest",
-        "eslint-plugin-better-tailwindcss": "latest",
         "czg": "latest",
         "cz-git": "latest",
         "conventional-changelog": "latest",
@@ -172,6 +198,7 @@ const _configDevDependencies = (answers: answersType) => {
 
     if (answers['is-tailwindcss']) {
         configStr += `
+        ${answers['is-eslint'] ? '"eslint-plugin-better-tailwindcss": "latest",' : ''}
         "autoprefixer": "latest",
         "tailwindcss": "latest",
         "@tailwindcss/vite": "latest",`

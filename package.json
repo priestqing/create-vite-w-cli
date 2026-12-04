@@ -5,8 +5,9 @@
     "main": "index.js",
     "type": "module",
     "scripts": {
-        "build": "tsc && npm run copy-vue && npm run copy-ts && npm run copy-plugins-ts && npm run copy-templates",
+        "build": "tsc && npm run copy-vue && npm run copy-ts && npm run copy-plugins-ts && npm run copy-templates && npm run copy-eslint",
         "prepublishOnly": "npm run build",
+        "copy-eslint": "copyfiles -u 1 \"utils/eslint/**/*\" dist/utils",
         "copy-vue": "copyfiles -u 1 \"utils/src/**/*.vue\" dist/utils",
         "copy-ts": "copyfiles -u 1 \"utils/src/hooks/*.ts\" dist/utils",
         "copy-plugins-ts": "copyfiles -u 1 \"utils/src/plugins/*.ts\" dist/utils",

@@ -1,4 +1,5 @@
-import { answersType } from '../interface.js';
+import fs from 'node:fs'
+import { answersType } from '../interface.js'
 
 /**
  * .eslintrc.cjs的配置
@@ -260,130 +261,11 @@ export default check`
 }
 
 /**
- * antfu eslint配置
+ * 读取本地展开的规则清单，创建项目时只替换 Tailwind 开关。
  */
-export const eslintConfigStr = () => {
-    return `import antfu from '@antfu/eslint-config'
-import betterTailwindcss from 'eslint-plugin-better-tailwindcss'
-
-export default antfu(
-    {
-        stylistic: {
-            indent: 4
-        },
-        // TypeScript and Vue are autodetected, you can also explicitly enable them:
-        typescript: true,
-        vue: true,
-        ignores: [
-            'package.json',
-            'tsconfig.json',
-            'tsconfig.app.json',
-            'tsconfig.node.json',
-            'src/utils/ase.ts',
-            'eslint.config.js',
-            'global.d.ts',
-            '**/*.json',
-            'vite-plugins/*',
-            '*.yml'
-        ]
-    },
-    {
-        // vue
-        files: ['**/*.vue'],
-        plugins: {
-            'better-tailwindcss': betterTailwindcss,
-        },
-        settings: {
-            'better-tailwindcss': {
-                entryPoint: 'src/style.css'
-            }
-        },
-        rules: {
-            'vue/operator-linebreak': ['error', 'after'],
-            'vue/block-order': 'off',
-            'vue/first-attribute-linebreak': ['error', { singleline: 'beside', multiline: 'below' }],
-            'vue/html-closing-bracket-newline': ['error', {
-                singleline: 'never',
-                multiline: 'always',
-                selfClosingTag: { singleline: 'never', multiline: 'always' }
-            }],
-            'vue/max-attributes-per-line': ['error', {
-                singleline: { max: 8 },
-                multiline: { max: 1 }
-            }],
-            'vue/max-len': ['error', {
-                code: 220,
-                template: 220,
-                comments: 220,
-                tabWidth: 4,
-                ignoreUrls: true
-            }],
-            'vue/singleline-html-element-content-newline': 'off',
-            'vue/attributes-order': 'off',
-            'vue/valid-template-root': 'off',
-            'unicorn/filename-case': ['error', { case: 'pascalCase', checkDirectories: false }],
-            'max-lines': ['error', { max: 1500, skipBlankLines: true, skipComments: true }],
-            'style/operator-linebreak': 'off',
-            // 不再用字符黑名单解析 Tailwind
-            'vue/no-restricted-class': 'off',
-            'better-tailwindcss/no-unknown-classes': [
-                'error',
-                {
-                    ignore: [
-                        // Animate.css
-                        '^animate__[A-Za-z0-9_-]+$',
-
-                        // 开发者自定义类：只允许小写字母、数字和中划线
-                        '^[a-z0-9]+(?:-[a-z0-9]+)*$',
-                    ],
-                }
-            ]
-        }
-    },
-    {
-        files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
-        rules: {
-            'max-lines': ['error', { max: 1500, skipBlankLines: true, skipComments: true }],
-            'style/max-len': ['error', { code: 220, tabWidth: 4, ignoreUrls: true }]
-        }
-    },
-    {
-        // all
-        rules: {
-            'style/indent': 'warn',
-            'style/eol-last': 'off',
-            'style/key-spacing': 'off',
-            'style/comma-dangle': 'off',
-            'style/spaced-comment': 'off',
-            'style/no-tabs': 'off',
-            'style/no-multiple-empty-lines': ['error', { max: 1, maxBOF: 0, maxEOF: 0 }],
-            'style/brace-style': 'off',
-            'style/quotes': 'warn',
-            'style/no-trailing-spaces': 'off',
-            'style/arrow-parens': 'off',
-            'style/member-delimiter-style': 'off',
-            'node/prefer-global/process': 'off',
-            'array-callback-return': 'off',
-            'perfectionist/sort-imports': 'off',
-            'perfectionist/sort-named-imports': 'off',
-            'jsdoc/check-param-names': 'off',
-            'ts/no-use-before-define': 'off',
-            'ts/no-explicit-any': 'error',
-            'no-useless-catch': 'error',
-            'no-console': 'warn'
-        }
-    },
-    {
-        // antfu
-        rules: {
-            'antfu/top-level-function': 'off',
-            'antfu/if-newline': 'off',
-            'antfu/curly': 'off',
-            'antfu/consistent-list-newline': 'off'
-        }
-    }
-)
-`
+export const eslintConfigStr = (answers: answersType) => {
+    return fs.readFileSync(new URL('../eslint/eslint.config.js', import.meta.url), 'utf8')
+        .replace('__TAILWIND_ENABLED__', String(answers['is-tailwindcss']))
 }
 
 export const huskyConfig = (answers: answersType) => {

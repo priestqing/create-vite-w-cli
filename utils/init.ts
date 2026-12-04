@@ -77,7 +77,8 @@ export const __init = (answers: answersType) => {
 
     if (answers['is-eslint']) {
         fs.writeFileSync(`${projectName}/cz.config.cjs`, czConfig())
-        fs.writeFileSync(`${projectName}/eslint.config.${answers['is-ts'] ? 'ts' : 'js'}`, eslintConfigStr())
+        fs.writeFileSync(`${projectName}/eslint.config.js`, eslintConfigStr(answers), 'utf8')
+        fs.cpSync(path.join(__dirname, 'eslint/eslint-rules'), `${projectName}/eslint-rules`, { recursive: true })
         fs.writeFileSync(`${projectName}/stylelint.config.cjs`, styleLintStr())
         fs.writeFileSync(`${projectName}/.stylelintignore`, styleLintIgnoreStr())
 

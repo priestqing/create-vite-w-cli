@@ -24,7 +24,7 @@
 ## SCSS / Stylelint
 
 - All new, copied, migrated, and generated Vue and style code must comply with the repository's current ESLint and Stylelint configuration. Source-project formatting is not an exception.
-- Treat `eslint.config.ts` and `stylelint.config.cjs` as the authoritative rules when this document is less specific.
+- Treat `eslint.config.js` and `stylelint.config.cjs` as the authoritative rules when this document is less specific.
 - Class names must be lowercase and hyphenated.
 - Do not use ID selectors.
 - Do not compress multiple declarations into a single-line rule.
